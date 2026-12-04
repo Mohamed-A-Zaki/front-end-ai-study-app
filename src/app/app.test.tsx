@@ -1,0 +1,47 @@
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it } from "vitest";
+import { useTaskStore } from "../features/tasks/task-store";
+import { renderRoutes } from "../test/render";
+import { routes } from "./routes";
+
+describe("app routing", () => {
+  beforeEach(() => {
+    useTaskStore.setState({ tasks: [] });
+  });
+
+  it("navigates between apps and keeps tasks in the store", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes);
+
+    expect(
+      screen.getByRole("heading", { name: /two apps/i }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("link", { name: "Tasks" }));
+    expect(
+      await screen.findByRole("heading", { name: /get things done/i }),
+    ).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText("Task title"), "Persist me");
+    await user.click(screen.getByRole("button", { name: /add task/i }));
+    expect(screen.getByText("Persist me")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("link", { name: /mono apps/i }));
+    expect(
+      await screen.findByRole("heading", { name: /two apps/i }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("link", { name: "Tasks" }));
+    expect(await screen.findByText("Persist me")).toBeInTheDocument();
+  });
+
+  it("renders the 404 page for unknown routes", () => {
+    renderRoutes(routes, ["/missing"]);
+
+    expect(screen.getByText("404")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /route not found/i }),
+    ).toBeInTheDocument();
+  });
+});

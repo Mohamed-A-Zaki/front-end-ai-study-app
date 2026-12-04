@@ -28,6 +28,7 @@ export function FormActions({
 
       {active < lastStep ? (
         <PrimaryButton
+          key="continue"
           type="button"
           onClick={onNext}
           rightSection={<IconArrowRight size={16} stroke={2.4} />}
@@ -36,6 +37,7 @@ export function FormActions({
         </PrimaryButton>
       ) : (
         <PrimaryButton
+          key="submit"
           type="submit"
           leftSection={<IconCheck size={16} stroke={2.6} />}
         >
