@@ -17,7 +17,7 @@ describe("app routing", () => {
     renderRoutes(routes);
 
     expect(
-      screen.getByRole("heading", { name: /three apps/i }),
+      screen.getByRole("heading", { name: /four apps/i }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("link", { name: "Tasks" }));
@@ -31,7 +31,7 @@ describe("app routing", () => {
 
     await user.click(screen.getByRole("link", { name: /mono apps/i }));
     expect(
-      await screen.findByRole("heading", { name: /three apps/i }),
+      await screen.findByRole("heading", { name: /four apps/i }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("link", { name: "Tasks" }));
@@ -50,6 +50,30 @@ describe("app routing", () => {
     expect(
       screen.getByRole("button", { name: /new note/i }),
     ).toBeInTheDocument();
+  });
+
+  it("navigates to the dashboard and loads sample data", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes);
+
+    await user.click(screen.getByRole("link", { name: "Dashboard" }));
+
+    expect(
+      await screen.findByRole("heading", { name: /see the big picture/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /task completion/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /note library/i }),
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /load sample data/i }),
+    );
+
+    expect(useTaskStore.getState().tasks).toHaveLength(5);
+    expect(useNoteStore.getState().notes).toHaveLength(5);
   });
 
   it("renders the 404 page for unknown routes", () => {

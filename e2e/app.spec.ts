@@ -4,7 +4,7 @@ test.describe("Mono Apps", () => {
   test("creates, toggles, edits, and deletes a task", async ({ page }) => {
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: /three apps/i }),
+      page.getByRole("heading", { name: /four apps/i }),
     ).toBeVisible();
 
     await page.getByRole("link", { name: "Tasks", exact: true }).click();
@@ -142,6 +142,33 @@ test.describe("Mono Apps", () => {
     ).toBeVisible();
     await expect(page.getByText("Application submitted")).toBeVisible();
     await expect(page.getByText(/thanks, ada lovelace/i)).toBeVisible();
+  });
+
+  test("renders dashboard charts and loads sample data", async ({ page }) => {
+    await page.goto("/dashboard");
+
+    await expect(
+      page.getByRole("heading", { name: /see the big picture/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /task completion/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /note library/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /workspace totals/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /note activity/i }),
+    ).toBeVisible();
+    await expect(page.locator("svg.recharts-surface").first()).toBeVisible();
+
+    await page.getByRole("button", { name: /load sample data/i }).click();
+    await expect(page.getByText("Sample data loaded")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /load sample data/i }),
+    ).toBeDisabled();
   });
 
   test("renders the 404 page for unknown routes", async ({ page }) => {

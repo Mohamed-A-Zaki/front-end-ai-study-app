@@ -28,6 +28,17 @@ export function AppHeader() {
 
       <nav className="flex flex-wrap items-center gap-2">
         <NavLink
+          to="/dashboard"
+          className={({ isActive }) =>
+            cx(
+              navLinkClasses,
+              isActive ? navLinkActiveClasses : navLinkIdleClasses,
+            )
+          }
+        >
+          Dashboard
+        </NavLink>
+        <NavLink
           to="/tasks"
           className={({ isActive }) =>
             cx(

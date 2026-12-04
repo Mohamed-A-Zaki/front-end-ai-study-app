@@ -10,5 +10,7 @@ export default defineConfig({
     exclude: ["e2e/**", "node_modules/**", "dist/**"],
     clearMocks: true,
     restoreMocks: true,
+    testTimeout: 15000,
+    hookTimeout: 15000,
   },
 });

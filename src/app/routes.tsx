@@ -1,4 +1,5 @@
 import type { RouteObject } from "react-router";
+import { DashboardPage } from "../features/dashboard/DashboardPage";
 import { MultiStepFormPage } from "../features/multi-step/MultiStepFormPage";
 import { NotesPage } from "../features/notes/NotesPage";
 import { TasksPage } from "../features/tasks/TasksPage";
@@ -12,6 +13,7 @@ export const routes: RouteObject[] = [
     element: <RootLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: "dashboard", element: <DashboardPage /> },
       { path: "tasks", element: <TasksPage /> },
       { path: "notes", element: <NotesPage /> },
       { path: "multi-step", element: <MultiStepFormPage /> },

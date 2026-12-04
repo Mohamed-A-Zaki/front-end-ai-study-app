@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import {
   IconArrowRight,
+  IconChartHistogram,
   IconForms,
   IconListCheck,
   IconNotes,
@@ -8,6 +9,14 @@ import {
 } from "@tabler/icons-react";
 
 const apps = [
+  {
+    to: "/dashboard",
+    title: "Dashboard",
+    description:
+      "A live analytics view of tasks and notes with Mantine Charts.",
+    meta: "Charts",
+    icon: IconChartHistogram,
+  },
   {
     to: "/tasks",
     title: "Tasks",
@@ -34,7 +43,13 @@ const apps = [
   },
 ] as const;
 
-const systemTags = ["Monochrome", "Neo-brutal", "Mantine 9", "Tailwind v4"];
+const systemTags = [
+  "Monochrome",
+  "Neo-brutal",
+  "Mantine 9",
+  "Mantine Charts",
+  "Tailwind v4",
+];
 
 export function HomePage() {
   return (
@@ -45,7 +60,7 @@ export function HomePage() {
           Playground
         </span>
         <h1 className="font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl">
-          Three apps.{" "}
+          Four apps.{" "}
           <span className="relative inline-block">
             <span className="relative z-10">One system.</span>
             <span className="absolute inset-x-0 bottom-1 z-0 h-3 -rotate-1 bg-ink/15" />
