@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useForm } from "@mantine/form";
+import { notify } from "../../shared/lib/notify";
 import { initialValues, lastStep, stepFields } from "./constants";
 import type { FormValues } from "./types";
 import { validationRules } from "./validation";
@@ -38,6 +39,10 @@ export function useMultiStepForm() {
   const handleFinalSubmit = (values: FormValues) => {
     setSubmitted(values);
     setActive(0);
+    notify({
+      title: "Application submitted",
+      message: `Your ${values.plan} workspace details were saved locally.`,
+    });
   };
 
   const handleValidationFailure = (errors: Record<string, unknown>) => {

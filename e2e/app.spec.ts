@@ -15,13 +15,15 @@ test.describe("Mono Apps", () => {
 
     await page.getByLabel("Task title").fill("Write e2e tests");
     await page.getByRole("button", { name: /add task/i }).click();
-    await expect(page.getByText("Write e2e tests")).toBeVisible();
+    await expect(page.getByText("Write e2e tests", { exact: true })).toBeVisible();
+    await expect(page.getByText("Task added")).toBeVisible();
 
     const checkbox = page.getByRole("checkbox", {
       name: /write e2e tests/i,
     });
     await checkbox.check();
     await expect(checkbox).toBeChecked();
+    await expect(page.getByText("Task completed")).toBeVisible();
 
     await page
       .getByRole("button", { name: /edit "write e2e tests"/i })
@@ -29,7 +31,8 @@ test.describe("Mono Apps", () => {
     const editInput = page.getByLabel("Edit task title");
     await editInput.fill("Write better e2e tests");
     await page.getByRole("button", { name: /save changes/i }).click();
-    await expect(page.getByText("Write better e2e tests")).toBeVisible();
+    await expect(page.getByText("Write better e2e tests", { exact: true })).toBeVisible();
+    await expect(page.getByText("Task updated")).toBeVisible();
 
     await page
       .getByRole("button", { name: /delete "write better e2e tests"/i })
@@ -39,6 +42,7 @@ test.describe("Mono Apps", () => {
       .getByRole("button", { name: "Delete task" })
       .click();
     await expect(page.getByText("Nothing here yet.")).toBeVisible();
+    await expect(page.getByText("Task deleted")).toBeVisible();
   });
 
   test("keeps tasks when navigating between routes", async ({ page }) => {
@@ -46,13 +50,13 @@ test.describe("Mono Apps", () => {
 
     await page.getByLabel("Task title").fill("Persist across routes");
     await page.getByRole("button", { name: /add task/i }).click();
-    await expect(page.getByText("Persist across routes")).toBeVisible();
+    await expect(page.getByText("Persist across routes", { exact: true })).toBeVisible();
 
     await page.getByRole("link", { name: /mono apps/i }).click();
     await expect(page).toHaveURL(/\/$/);
 
     await page.getByRole("link", { name: "Tasks", exact: true }).click();
-    await expect(page.getByText("Persist across routes")).toBeVisible();
+    await expect(page.getByText("Persist across routes", { exact: true })).toBeVisible();
   });
 
   test("creates, searches, pins, edits, and deletes a note", async ({
@@ -67,17 +71,18 @@ test.describe("Mono Apps", () => {
     await page.getByLabel("Note title").fill("Shopping list");
     await page.getByLabel("Note body").fill("Milk and eggs");
     await page.getByRole("button", { name: "Add note" }).click();
-    await expect(page.getByText("Shopping list")).toBeVisible();
+    await expect(page.getByText("Shopping list", { exact: true })).toBeVisible();
+    await expect(page.getByText("Note created").first()).toBeVisible();
 
     await page.getByRole("button", { name: "New note" }).click();
     await page.getByLabel("Note title").fill("Trip plan");
     await page.getByLabel("Note body").fill("Book flights");
     await page.getByRole("button", { name: "Add note" }).click();
-    await expect(page.getByText("Trip plan")).toBeVisible();
+    await expect(page.getByText("Trip plan", { exact: true })).toBeVisible();
 
     await page.getByLabel("Search notes").fill("milk");
-    await expect(page.getByText("Shopping list")).toBeVisible();
-    await expect(page.getByText("Trip plan")).toHaveCount(0);
+    await expect(page.getByText("Shopping list", { exact: true })).toBeVisible();
+    await expect(page.getByText("Trip plan", { exact: true })).toHaveCount(0);
     await page.getByRole("button", { name: "Clear search" }).click();
 
     await page
@@ -86,21 +91,24 @@ test.describe("Mono Apps", () => {
     await expect(
       page.getByRole("heading", { name: "Pinned" }),
     ).toBeVisible();
+    await expect(page.getByText("Note pinned")).toBeVisible();
 
     await page
       .getByRole("button", { name: /edit "shopping list"/i })
       .click();
     await page.getByLabel("Note title").fill("Groceries");
     await page.getByRole("button", { name: /save changes/i }).click();
-    await expect(page.getByText("Groceries")).toBeVisible();
+    await expect(page.getByText("Groceries", { exact: true })).toBeVisible();
+    await expect(page.getByText("Note updated")).toBeVisible();
 
     await page.getByRole("button", { name: /delete "groceries"/i }).click();
     await page
       .getByRole("dialog")
       .getByRole("button", { name: "Delete note" })
       .click();
-    await expect(page.getByText("Groceries")).toHaveCount(0);
-    await expect(page.getByText("Trip plan")).toBeVisible();
+    await expect(page.getByText("Groceries", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Trip plan", { exact: true })).toBeVisible();
+    await expect(page.getByText("Note deleted")).toBeVisible();
   });
 
   test("validates and submits the multi-step form", async ({ page }) => {
@@ -132,6 +140,7 @@ test.describe("Mono Apps", () => {
     await expect(
       page.getByRole("heading", { name: "Application sent" }),
     ).toBeVisible();
+    await expect(page.getByText("Application submitted")).toBeVisible();
     await expect(page.getByText(/thanks, ada lovelace/i)).toBeVisible();
   });
 

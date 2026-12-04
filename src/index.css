@@ -1,4 +1,5 @@
 @import "tailwind-preset-mantine";
+@import "@mantine/notifications/styles.layer.css";
 
 /* ============================================================
    MONOCHROME DESIGN SYSTEM — "neo-brutalist" tokens
