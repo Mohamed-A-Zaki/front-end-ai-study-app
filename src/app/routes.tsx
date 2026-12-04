@@ -1,4 +1,5 @@
 import type { RouteObject } from "react-router";
+import { AdminPage } from "../features/admin/AdminPage";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
 import { MultiStepFormPage } from "../features/multi-step/MultiStepFormPage";
 import { NotesPage } from "../features/notes/NotesPage";
@@ -8,6 +9,10 @@ import { HomePage } from "../pages/HomePage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 
 export const routes: RouteObject[] = [
+  {
+    path: "/admin",
+    element: <AdminPage />,
+  },
   {
     path: "/",
     element: <RootLayout />,

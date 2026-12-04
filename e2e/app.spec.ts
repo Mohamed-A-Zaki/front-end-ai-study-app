@@ -171,6 +171,46 @@ test.describe("Mono Apps", () => {
     ).toBeDisabled();
   });
 
+  test("filters the full-screen admin tables and loads sample data", async ({
+    page,
+  }) => {
+    await page.goto("/admin");
+
+    await expect(
+      page.getByRole("heading", { name: /workspace overview/i }),
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Tasks" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Tasks" })).toBeVisible();
+    await expect(page.getByText("No tasks yet.")).toBeVisible();
+
+    await page.getByRole("button", { name: /load sample data/i }).click();
+    await expect(page.getByText("Sample data loaded")).toBeVisible();
+    await expect(
+      page.getByText("Review dashboard charts", { exact: true }),
+    ).toBeVisible();
+
+    await page.getByLabel("Search tasks").fill("release");
+    await expect(
+      page.getByText("Write release notes", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Review dashboard charts", { exact: true }),
+    ).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Reset" }).first().click();
+    await expect(
+      page.getByText("Review dashboard charts", { exact: true }),
+    ).toBeVisible();
+
+    await page.getByLabel("Search notes").fill("chart");
+    await expect(
+      page.getByText("Chart ideas", { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText("Meeting notes", { exact: true })).toHaveCount(
+      0,
+    );
+  });
+
   test("renders the 404 page for unknown routes", async ({ page }) => {
     await page.goto("/does-not-exist");
 

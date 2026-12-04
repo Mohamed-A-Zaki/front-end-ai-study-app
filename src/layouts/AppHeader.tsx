@@ -71,6 +71,17 @@ export function AppHeader() {
         >
           Multi-step form
         </NavLink>
+        <NavLink
+          to="/admin"
+          className={({ isActive }) =>
+            cx(
+              navLinkClasses,
+              isActive ? navLinkActiveClasses : navLinkIdleClasses,
+            )
+          }
+        >
+          Admin
+        </NavLink>
       </nav>
     </header>
   );

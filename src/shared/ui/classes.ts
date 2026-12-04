@@ -21,7 +21,7 @@ export const primaryButtonClasses =
   "ds-press h-12 border-2 border-ink bg-ink px-5 text-xs font-black uppercase tracking-[0.12em] text-paper shadow-brutal hover:bg-ink disabled:opacity-40";
 
 export const ghostButtonClasses =
-  "ds-press h-12 border-2 border-ink bg-paper px-5 text-xs font-black uppercase tracking-[0.12em] text-ink shadow-brutal-sm hover:bg-ink hover:text-paper";
+  "ds-press h-12 border-2 border-ink bg-paper px-5 text-xs font-black uppercase tracking-[0.12em] text-ink shadow-brutal-sm hover:bg-ink hover:text-paper disabled:opacity-40";
 
 export const dangerButtonClasses =
   "ds-press h-12 border-2 border-ink bg-danger px-5 text-xs font-black uppercase tracking-[0.12em] text-paper shadow-brutal hover:bg-danger-hover disabled:opacity-40";

@@ -76,6 +76,23 @@ describe("app routing", () => {
     expect(useNoteStore.getState().notes).toHaveLength(5);
   });
 
+  it("navigates to the full-screen admin console", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes);
+
+    await user.click(screen.getByRole("link", { name: "Admin" }));
+
+    expect(
+      await screen.findByRole("heading", { name: /workspace overview/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Overview" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /back to apps/i }),
+    ).toBeInTheDocument();
+  });
+
   it("renders the 404 page for unknown routes", () => {
     renderRoutes(routes, ["/missing"]);
 
