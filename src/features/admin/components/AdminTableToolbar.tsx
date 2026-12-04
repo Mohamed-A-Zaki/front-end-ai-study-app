@@ -13,6 +13,10 @@ type AdminTableToolbarProps = {
   filterValue: string;
   filterOptions: { value: string; label: string }[];
   onFilterChange: (value: string) => void;
+  secondaryFilterLabel?: string;
+  secondaryFilterValue?: string;
+  secondaryFilterOptions?: { value: string; label: string }[];
+  onSecondaryFilterChange?: (value: string) => void;
   sortValue: string;
   sortOptions: { value: string; label: string }[];
   onSortChange: (value: string) => void;
@@ -31,6 +35,10 @@ export function AdminTableToolbar({
   filterValue,
   filterOptions,
   onFilterChange,
+  secondaryFilterLabel,
+  secondaryFilterValue,
+  secondaryFilterOptions,
+  onSecondaryFilterChange,
   sortValue,
   sortOptions,
   onSortChange,
@@ -41,7 +49,7 @@ export function AdminTableToolbar({
 }: AdminTableToolbarProps) {
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_200px_200px_auto] xl:items-end">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end xl:flex-nowrap">
         <TextField
           label={searchLabel}
           placeholder={searchPlaceholder}
@@ -56,7 +64,7 @@ export function AdminTableToolbar({
               />
             ) : null
           }
-          className="min-w-0"
+          className="min-w-0 sm:min-w-[260px] sm:flex-1"
         />
         <Select
           label={filterLabel}
@@ -66,7 +74,23 @@ export function AdminTableToolbar({
           classNames={fieldClassNames}
           allowDeselect={false}
           checkIconPosition="right"
+          className="w-full sm:w-44"
         />
+        {secondaryFilterLabel &&
+        secondaryFilterValue !== undefined &&
+        secondaryFilterOptions &&
+        onSecondaryFilterChange ? (
+          <Select
+            label={secondaryFilterLabel}
+            data={secondaryFilterOptions}
+            value={secondaryFilterValue}
+            onChange={(value) => value && onSecondaryFilterChange(value)}
+            classNames={fieldClassNames}
+            allowDeselect={false}
+            checkIconPosition="right"
+            className="w-full sm:w-44"
+          />
+        ) : null}
         <Select
           label="Sort"
           data={sortOptions}
@@ -75,12 +99,13 @@ export function AdminTableToolbar({
           classNames={fieldClassNames}
           allowDeselect={false}
           checkIconPosition="right"
+          className="w-full sm:w-44"
         />
         <GhostButton
           type="button"
           onClick={onClear}
           disabled={!isFiltered}
-          className="w-full xl:w-auto"
+          className="w-full sm:w-auto"
         >
           Reset
         </GhostButton>

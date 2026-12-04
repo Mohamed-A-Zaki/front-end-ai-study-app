@@ -4,15 +4,17 @@ import {
   IconLayoutDashboard,
   IconListCheck,
   IconNotes,
+  IconUsers,
 } from "@tabler/icons-react";
 import { cx } from "../../../shared/lib/cx";
 
-export type AdminSection = "overview" | "tasks" | "notes";
+export type AdminSection = "overview" | "tasks" | "notes" | "members";
 
 const navItems = [
   { id: "overview", label: "Overview", icon: IconLayoutDashboard },
   { id: "tasks", label: "Tasks", icon: IconListCheck },
   { id: "notes", label: "Notes", icon: IconNotes },
+  { id: "members", label: "Members", icon: IconUsers },
 ] as const;
 
 type AdminSidebarProps = {

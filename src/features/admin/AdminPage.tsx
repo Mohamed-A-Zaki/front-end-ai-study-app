@@ -6,11 +6,15 @@ import { useNoteStore } from "../notes/note-store";
 import { useNotes } from "../notes/useNotes";
 import { useTaskStore } from "../tasks/task-store";
 import { useTasks } from "../tasks/useTasks";
+import { AdminCharts } from "./components/AdminCharts";
 import { AdminSidebar, type AdminSection } from "./components/AdminSidebar";
 import { AdminStats } from "./components/AdminStats";
 import { AdminTopbar } from "./components/AdminTopbar";
+import { MemberTable } from "./components/MemberTable";
 import { NoteTable } from "./components/NoteTable";
 import { TaskTable } from "./components/TaskTable";
+import { WorkspaceDetails } from "./components/WorkspaceDetails";
+import { members } from "./member-data";
 
 export function AdminPage() {
   const { tasks, stats: taskStats, toggleTask } = useTasks();
@@ -59,17 +63,29 @@ export function AdminPage() {
                   Workspace overview
                 </h2>
                 <p className="max-w-2xl text-sm leading-6 text-muted">
-                  Manage every task and note from one full-screen console. Use
-                  the filters on each table to narrow the workspace, then take
-                  action without leaving the page.
+                  Manage tasks, notes, and members from one full-screen
+                  console. Track the workspace with live charts, narrow each
+                  table with filters, and jump to related apps from the user
+                  menu or quick links.
                 </p>
               </div>
 
               <AdminStats taskStats={taskStats} noteStats={noteStats} />
+              <AdminCharts
+                taskStats={taskStats}
+                noteStats={noteStats}
+                notes={notes}
+              />
+              <WorkspaceDetails
+                taskStats={taskStats}
+                noteStats={noteStats}
+                memberCount={members.length}
+              />
             </section>
 
             <TaskTable tasks={tasks} onToggle={toggleTask} />
             <NoteTable notes={notes} onTogglePin={togglePin} />
+            <MemberTable members={members} />
           </div>
         </main>
       </div>

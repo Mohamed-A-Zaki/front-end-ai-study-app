@@ -181,6 +181,16 @@ test.describe("Mono Apps", () => {
     ).toBeVisible();
     await expect(page.getByRole("button", { name: "Tasks" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Tasks" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Task completion" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Workspace details" }),
+    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Members" })).toBeVisible();
+    await expect(
+      page.getByText("Ada Lovelace", { exact: true }),
+    ).toBeVisible();
     await expect(page.getByText("No tasks yet.")).toBeVisible();
 
     await page.getByRole("button", { name: /load sample data/i }).click();
@@ -188,6 +198,20 @@ test.describe("Mono Apps", () => {
     await expect(
       page.getByText("Review dashboard charts", { exact: true }),
     ).toBeVisible();
+
+    await page.getByLabel("Search members").fill("grace");
+    await expect(page.getByText("Grace Hopper", { exact: true })).toBeVisible();
+    await expect(page.getByText("Ada Lovelace", { exact: true })).toHaveCount(0);
+    await page
+      .getByRole("button", { name: "Open actions for Grace Hopper" })
+      .click();
+    await expect(page.getByRole("menuitem", { name: "View tasks" })).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await page.getByRole("button", { name: "Open user menu" }).click();
+    await expect(page.getByRole("menuitem", { name: "Dashboard" })).toBeVisible();
+    await expect(page.getByRole("menuitem", { name: "Tasks app" })).toBeVisible();
+    await page.keyboard.press("Escape");
 
     await page.getByLabel("Search tasks").fill("release");
     await expect(

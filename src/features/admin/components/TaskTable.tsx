@@ -1,6 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { IconChecklist, IconListCheck } from "@tabler/icons-react";
+import {
+  IconArrowUpRight,
+  IconChecklist,
+  IconListCheck,
+} from "@tabler/icons-react";
 import { cx } from "../../../shared/lib/cx";
 import type { Task } from "../../tasks/types";
 import {
@@ -44,9 +48,18 @@ export function TaskTable({ tasks, onToggle }: TaskTableProps) {
             Tasks
           </h2>
         </div>
-        <span className="ds-chip">
-          {filteredTasks.length} of {tasks.length}
-        </span>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/tasks"
+            className="hidden items-center gap-1 text-[10px] font-black uppercase tracking-[0.14em] underline underline-offset-2 sm:inline-flex"
+          >
+            Open Tasks app
+            <IconArrowUpRight size={13} stroke={2.4} />
+          </Link>
+          <span className="ds-chip">
+            {filteredTasks.length} of {tasks.length}
+          </span>
+        </div>
       </header>
 
       <div className="flex flex-col gap-4 p-4 sm:p-5">

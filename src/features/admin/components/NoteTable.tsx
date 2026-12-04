@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { IconNotes } from "@tabler/icons-react";
+import { IconArrowUpRight, IconNotes } from "@tabler/icons-react";
 import { cx } from "../../../shared/lib/cx";
 import type { Note } from "../../notes/types";
 import {
@@ -46,9 +46,18 @@ export function NoteTable({ notes, onTogglePin }: NoteTableProps) {
             Notes
           </h2>
         </div>
-        <span className="ds-chip">
-          {filteredNotes.length} of {notes.length}
-        </span>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/notes"
+            className="hidden items-center gap-1 text-[10px] font-black uppercase tracking-[0.14em] underline underline-offset-2 sm:inline-flex"
+          >
+            Open Notes app
+            <IconArrowUpRight size={13} stroke={2.4} />
+          </Link>
+          <span className="ds-chip">
+            {filteredNotes.length} of {notes.length}
+          </span>
+        </div>
       </header>
 
       <div className="flex flex-col gap-4 p-4 sm:p-5">
