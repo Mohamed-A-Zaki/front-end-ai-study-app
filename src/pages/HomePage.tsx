@@ -3,6 +3,7 @@ import {
   IconArrowRight,
   IconForms,
   IconListCheck,
+  IconNotes,
   IconSparkles,
 } from "@tabler/icons-react";
 
@@ -14,6 +15,14 @@ const apps = [
       "A tiny in-memory todo list with add, toggle, edit, and delete flows.",
     meta: "CRUD demo",
     icon: IconListCheck,
+  },
+  {
+    to: "/notes",
+    title: "Notes",
+    description:
+      "A searchable notebook with create, edit, pin, and delete flows.",
+    meta: "CRUD + search",
+    icon: IconNotes,
   },
   {
     to: "/multi-step",
@@ -36,7 +45,7 @@ export function HomePage() {
           Playground
         </span>
         <h1 className="font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl">
-          Two apps.{" "}
+          Three apps.{" "}
           <span className="relative inline-block">
             <span className="relative z-10">One system.</span>
             <span className="absolute inset-x-0 bottom-1 z-0 h-3 -rotate-1 bg-ink/15" />

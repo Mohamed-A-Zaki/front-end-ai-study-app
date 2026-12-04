@@ -39,6 +39,17 @@ export function AppHeader() {
           Tasks
         </NavLink>
         <NavLink
+          to="/notes"
+          className={({ isActive }) =>
+            cx(
+              navLinkClasses,
+              isActive ? navLinkActiveClasses : navLinkIdleClasses,
+            )
+          }
+        >
+          Notes
+        </NavLink>
+        <NavLink
           to="/multi-step"
           className={({ isActive }) =>
             cx(

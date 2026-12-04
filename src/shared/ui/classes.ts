@@ -2,10 +2,18 @@ export const fieldLabelClasses =
   "text-xs font-black uppercase tracking-[0.18em]";
 
 export const inputClasses =
-  "h-12 border-2 border-ink bg-paper px-4 text-sm font-medium text-ink placeholder:text-muted focus:border-ink focus:outline-none";
+  "h-12 border-2 border-ink bg-paper text-sm font-medium text-ink placeholder:text-muted focus:border-ink focus:outline-none";
 
 export const fieldClassNames = {
   input: inputClasses,
+  label: fieldLabelClasses,
+};
+
+export const textareaClasses =
+  "min-h-32 border-2 border-ink bg-paper px-4 py-3 text-sm font-medium text-ink placeholder:text-muted focus:border-ink focus:outline-none";
+
+export const textAreaClassNames = {
+  input: textareaClasses,
   label: fieldLabelClasses,
 };
 

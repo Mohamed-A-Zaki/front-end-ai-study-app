@@ -29,5 +29,15 @@ vi.stubGlobal(
   },
 );
 
+if (!document.fonts) {
+  Object.defineProperty(document, "fonts", {
+    configurable: true,
+    value: {
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    },
+  });
+}
+
 Element.prototype.scrollIntoView = vi.fn();
 window.scrollTo = vi.fn();

@@ -1,6 +1,7 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
+import { useNoteStore } from "../features/notes/note-store";
 import { useTaskStore } from "../features/tasks/task-store";
 import { renderRoutes } from "../test/render";
 import { routes } from "./routes";
@@ -8,6 +9,7 @@ import { routes } from "./routes";
 describe("app routing", () => {
   beforeEach(() => {
     useTaskStore.setState({ tasks: [] });
+    useNoteStore.setState({ notes: [] });
   });
 
   it("navigates between apps and keeps tasks in the store", async () => {
@@ -15,7 +17,7 @@ describe("app routing", () => {
     renderRoutes(routes);
 
     expect(
-      screen.getByRole("heading", { name: /two apps/i }),
+      screen.getByRole("heading", { name: /three apps/i }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("link", { name: "Tasks" }));
@@ -29,11 +31,25 @@ describe("app routing", () => {
 
     await user.click(screen.getByRole("link", { name: /mono apps/i }));
     expect(
-      await screen.findByRole("heading", { name: /two apps/i }),
+      await screen.findByRole("heading", { name: /three apps/i }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("link", { name: "Tasks" }));
     expect(await screen.findByText("Persist me")).toBeInTheDocument();
+  });
+
+  it("navigates to the notes app", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes);
+
+    await user.click(screen.getByRole("link", { name: "Notes" }));
+
+    expect(
+      await screen.findByRole("heading", { name: /keep it noted/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /new note/i }),
+    ).toBeInTheDocument();
   });
 
   it("renders the 404 page for unknown routes", () => {

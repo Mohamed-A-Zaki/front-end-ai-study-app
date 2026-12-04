@@ -4,7 +4,7 @@ test.describe("Mono Apps", () => {
   test("creates, toggles, edits, and deletes a task", async ({ page }) => {
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: /two apps/i }),
+      page.getByRole("heading", { name: /three apps/i }),
     ).toBeVisible();
 
     await page.getByRole("link", { name: "Tasks", exact: true }).click();
@@ -53,6 +53,54 @@ test.describe("Mono Apps", () => {
 
     await page.getByRole("link", { name: "Tasks", exact: true }).click();
     await expect(page.getByText("Persist across routes")).toBeVisible();
+  });
+
+  test("creates, searches, pins, edits, and deletes a note", async ({
+    page,
+  }) => {
+    await page.goto("/notes");
+    await expect(
+      page.getByRole("heading", { name: /keep it noted/i }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "New note" }).click();
+    await page.getByLabel("Note title").fill("Shopping list");
+    await page.getByLabel("Note body").fill("Milk and eggs");
+    await page.getByRole("button", { name: "Add note" }).click();
+    await expect(page.getByText("Shopping list")).toBeVisible();
+
+    await page.getByRole("button", { name: "New note" }).click();
+    await page.getByLabel("Note title").fill("Trip plan");
+    await page.getByLabel("Note body").fill("Book flights");
+    await page.getByRole("button", { name: "Add note" }).click();
+    await expect(page.getByText("Trip plan")).toBeVisible();
+
+    await page.getByLabel("Search notes").fill("milk");
+    await expect(page.getByText("Shopping list")).toBeVisible();
+    await expect(page.getByText("Trip plan")).toHaveCount(0);
+    await page.getByRole("button", { name: "Clear search" }).click();
+
+    await page
+      .getByRole("button", { name: /pin "shopping list"/i })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Pinned" }),
+    ).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /edit "shopping list"/i })
+      .click();
+    await page.getByLabel("Note title").fill("Groceries");
+    await page.getByRole("button", { name: /save changes/i }).click();
+    await expect(page.getByText("Groceries")).toBeVisible();
+
+    await page.getByRole("button", { name: /delete "groceries"/i }).click();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Delete note" })
+      .click();
+    await expect(page.getByText("Groceries")).toHaveCount(0);
+    await expect(page.getByText("Trip plan")).toBeVisible();
   });
 
   test("validates and submits the multi-step form", async ({ page }) => {
